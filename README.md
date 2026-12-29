@@ -1,16 +1,25 @@
-# React + Vite
+# Digital Clock
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A browser clock built with React and Tailwind CSS. It displays your device's local time in 24-hour format and updates every second.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+With Node.js 24 and npm installed, run these commands from the project folder to install the dependencies and start the app.
 
-## React Compiler
+```sh
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the URL printed in the terminal, usually `http://localhost:5173`.
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server. |
+| `npm run lint` | Checks the code with ESLint. |
+
+## How it works
+
+[`src/App.jsx`](src/App.jsx) reads the current time with JavaScript's `Date` API and stores it in React state. An interval refreshes the state each second, and the component clears the interval when it unmounts. Each time value is padded to two digits before it is displayed.
